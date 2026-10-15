@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Solfeggio4Kids",
+  "version": "0.1.0",
+  "identifier": "org.solfeggio4kids.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{ "title": "Solfeggio4Kids", "width": 1440, "height": 960, "minWidth": 1000, "minHeight": 700 }],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "appimage"],
+    "category": "Education",
+    "shortDescription": "Offline colour-and-shape piano notation",
+    "longDescription": "Turn MIDI into printable vector sheet music, with configurable pitch colours and nine octave shapes.",
+    "license": "GPL-3.0-or-later",
+    "linux": { "deb": { "depends": ["lilypond (>= 2.26)", "libwebkit2gtk-4.1-0", "xdg-utils"] } }
+  }
+}

@@ -1,0 +1,28 @@
+[package]
+name = "solfeggio4kids-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Offline colour-and-shape sheet music for young piano learners"
+
+[[bin]]
+name = "solfeggio4kids"
+path = "src/main.rs"
+
+[dependencies]
+music-core.workspace = true
+midi-import.workspace = true
+transcription.workspace = true
+notation-style.workspace = true
+configuration.workspace = true
+engraving.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[[test]]
+name = "cli-integration"
+path = "../../tests/integration/cli.rs"

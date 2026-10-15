@@ -1,0 +1,69 @@
+schema_version = 1
+profile = "First steps"
+recent_files = []
+
+[notation]
+naming = "solfege"
+show_note_labels = false
+show_tempo = false
+stem_direction = "up"
+score_mode = "auto"
+single_clef = "treble"
+accidentals = "standard"
+
+[notes.colors]
+C = "#E94B4B"
+D = "#F29135"
+E = "#F2D235"
+F = "#80583D"
+G = "#429963"
+A = "#9164AC"
+B = "#387BD0"
+
+[notes.accidentals]
+
+[octaves]
+fallback = "circle"
+
+[octaves.shapes]
+0 = "oval"
+1 = "semicircle_down"
+2 = "double_triangle_down"
+3 = "triangle_down"
+4 = "horizontal_oval"
+5 = "square"
+6 = "triangle_up"
+7 = "double_triangle_up"
+8 = "semicircle_up"
+
+[layout]
+paper = "A4"
+orientation = "landscape"
+preset = "large"
+margin_mm = 12.0
+width_mm = 210.0
+height_mm = 297.0
+staff_spacing = 12.0
+note_scale = 1.0
+hollow_outline_width = 0.24
+staff_size_pt = 56.0
+measures_per_system = 2
+page_numbers = false
+show_title = true
+show_bar_numbers = false
+
+[transcription]
+quantization = "auto"
+strength = 1.0
+hand_assignment = "auto"
+split_midi_note = 60
+use_sustain = false
+
+[export]
+format = "pdf"
+vector_output = true
+
+[[custom_shapes]]
+id = "horizontal_oval"
+path = "M 0.56 0 C 0.56 0.22091 0.30928 0.40 0 0.40 C -0.30928 0.40 -0.56 0.22091 -0.56 0 C -0.56 -0.22091 -0.30928 -0.40 0 -0.40 C 0.30928 -0.40 0.56 -0.22091 0.56 0 Z"
+stem_y = 0.0

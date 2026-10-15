@@ -1,0 +1,11 @@
+[package]
+name = "notation-style"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+music-core.workspace = true
+serde.workspace = true
+thiserror.workspace = true

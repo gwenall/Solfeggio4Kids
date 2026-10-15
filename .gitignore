@@ -1,0 +1,11 @@
+/target/
+/desktop/node_modules/
+/desktop/dist/
+/desktop/src-tauri/gen/
+*.tmp
+.DS_Store
+/desktop/test-results/
+/desktop/playwright-report/
+/tests/artifacts/browser/
+__pycache__/
+*.pyc

@@ -1,0 +1,25 @@
+[package]
+name = "solfeggio4kids-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "solfeggio4kids_desktop"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde.workspace = true
+serde_json.workspace = true
+configuration.workspace = true
+notation-style.workspace = true
+music-core.workspace = true
+midi-import.workspace = true
+transcription.workspace = true
+engraving.workspace = true

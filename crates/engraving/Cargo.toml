@@ -1,0 +1,26 @@
+[package]
+name = "engraving"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+music-core.workspace = true
+notation-style.workspace = true
+configuration.workspace = true
+transcription.workspace = true
+midi-import.workspace = true
+musicxml-import.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tempfile.workspace = true
+libc.workspace = true
+
+[dev-dependencies]
+roxmltree = "0.21"
+
+[[test]]
+name = "pipeline"
+path = "../../tests/integration/pipeline.rs"

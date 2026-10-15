@@ -1,0 +1,58 @@
+schema_version = 1
+profile = "Original Piano"
+custom_shapes = []
+recent_files = []
+
+[notation]
+naming = "solfege"
+show_note_labels = false
+score_mode = "auto"
+single_clef = "treble"
+accidentals = "standard"
+
+[notes.colors]
+C = "#E94B4B"
+D = "#F29135"
+E = "#F2D235"
+F = "#80583D"
+G = "#429963"
+A = "#9164AC"
+B = "#387BD0"
+
+[notes.accidentals]
+
+[octaves]
+fallback = "circle"
+
+[octaves.shapes]
+0 = "oval"
+1 = "semicircle_down"
+2 = "double_triangle_down"
+3 = "triangle_down"
+4 = "circle"
+5 = "square"
+6 = "triangle_up"
+7 = "double_triangle_up"
+8 = "semicircle_up"
+
+[layout]
+paper = "A4"
+orientation = "landscape"
+preset = "intermediate"
+margin_mm = 8.0
+width_mm = 210.0
+height_mm = 297.0
+staff_spacing = 12.0
+note_scale = 1.0
+page_numbers = true
+
+[transcription]
+quantization = "auto"
+strength = 1.0
+hand_assignment = "auto"
+split_midi_note = 60
+use_sustain = false
+
+[export]
+format = "pdf"
+vector_output = true

@@ -1,0 +1,3 @@
+module MuseScore
+MuseScore 3.0 MuseScore.qml
+QProcess 3.0 QProcess.qml

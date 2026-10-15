@@ -1,0 +1,1786 @@
+{
+  "score": {
+    "title": "Une jeune fillette",
+    "parts": [
+      {
+        "name": "Melody",
+        "staves": [
+          {
+            "id": 0,
+            "clef": "treble",
+            "hand": null,
+            "measures": [
+              {
+                "number": 1,
+                "start": 0,
+                "length": 3840,
+                "time": {
+                  "numerator": 4,
+                  "denominator": 4
+                },
+                "key": {
+                  "fifths": -3,
+                  "minor": false
+                },
+                "voices": [
+                  {
+                    "id": 1,
+                    "events": [
+                      {
+                        "offset": 0,
+                        "duration": {
+                          "denominator": 2,
+                          "dots": 1,
+                          "tuplet": null
+                        },
+                        "kind": "Rest",
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 2880,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 0,
+                              "pitch": {
+                                "class": "C",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 3,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "number": 2,
+                "start": 3840,
+                "length": 3840,
+                "time": {
+                  "numerator": 4,
+                  "denominator": 4
+                },
+                "key": {
+                  "fifths": -3,
+                  "minor": false
+                },
+                "voices": [
+                  {
+                    "id": 1,
+                    "events": [
+                      {
+                        "offset": 0,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 1,
+                              "pitch": {
+                                "class": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 5,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 960,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 2,
+                              "pitch": {
+                                "class": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 7,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 1920,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 3,
+                              "pitch": {
+                                "class": "A",
+                                "accidental": -1,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 9,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 2880,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 4,
+                              "pitch": {
+                                "class": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 11,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "number": 3,
+                "start": 7680,
+                "length": 3840,
+                "time": {
+                  "numerator": 4,
+                  "denominator": 4
+                },
+                "key": {
+                  "fifths": -3,
+                  "minor": false
+                },
+                "voices": [
+                  {
+                    "id": 1,
+                    "events": [
+                      {
+                        "offset": 0,
+                        "duration": {
+                          "denominator": 2,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 5,
+                              "pitch": {
+                                "class": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 13,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 1920,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 6,
+                              "pitch": {
+                                "class": "C",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 15,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 2880,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 7,
+                              "pitch": {
+                                "class": "C",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 17,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "number": 4,
+                "start": 11520,
+                "length": 3840,
+                "time": {
+                  "numerator": 4,
+                  "denominator": 4
+                },
+                "key": {
+                  "fifths": -3,
+                  "minor": false
+                },
+                "voices": [
+                  {
+                    "id": 1,
+                    "events": [
+                      {
+                        "offset": 0,
+                        "duration": {
+                          "denominator": 2,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 8,
+                              "pitch": {
+                                "class": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 19,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 1920,
+                        "duration": {
+                          "denominator": 2,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 9,
+                              "pitch": {
+                                "class": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 21,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "number": 5,
+                "start": 15360,
+                "length": 3840,
+                "time": {
+                  "numerator": 4,
+                  "denominator": 4
+                },
+                "key": {
+                  "fifths": -3,
+                  "minor": false
+                },
+                "voices": [
+                  {
+                    "id": 1,
+                    "events": [
+                      {
+                        "offset": 0,
+                        "duration": {
+                          "denominator": 1,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 10,
+                              "pitch": {
+                                "class": "C",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 23,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "number": 6,
+                "start": 19200,
+                "length": 3840,
+                "time": {
+                  "numerator": 4,
+                  "denominator": 4
+                },
+                "key": {
+                  "fifths": -3,
+                  "minor": false
+                },
+                "voices": [
+                  {
+                    "id": 1,
+                    "events": [
+                      {
+                        "offset": 0,
+                        "duration": {
+                          "denominator": 2,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 11,
+                              "pitch": {
+                                "class": "C",
+                                "accidental": 0,
+                                "octave": 5
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 25,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 1920,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 12,
+                              "pitch": {
+                                "class": "C",
+                                "accidental": 0,
+                                "octave": 5
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 27,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 2880,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 13,
+                              "pitch": {
+                                "class": "B",
+                                "accidental": -1,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 29,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "number": 7,
+                "start": 23040,
+                "length": 3840,
+                "time": {
+                  "numerator": 4,
+                  "denominator": 4
+                },
+                "key": {
+                  "fifths": -3,
+                  "minor": false
+                },
+                "voices": [
+                  {
+                    "id": 1,
+                    "events": [
+                      {
+                        "offset": 0,
+                        "duration": {
+                          "denominator": 2,
+                          "dots": 1,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 14,
+                              "pitch": {
+                                "class": "A",
+                                "accidental": -1,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 31,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 2880,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 15,
+                              "pitch": {
+                                "class": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 33,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "number": 8,
+                "start": 26880,
+                "length": 3840,
+                "time": {
+                  "numerator": 4,
+                  "denominator": 4
+                },
+                "key": {
+                  "fifths": -3,
+                  "minor": false
+                },
+                "voices": [
+                  {
+                    "id": 1,
+                    "events": [
+                      {
+                        "offset": 0,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 16,
+                              "pitch": {
+                                "class": "A",
+                                "accidental": -1,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 35,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 960,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 17,
+                              "pitch": {
+                                "class": "B",
+                                "accidental": -1,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 37,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 1920,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 18,
+                              "pitch": {
+                                "class": "C",
+                                "accidental": 0,
+                                "octave": 5
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 39,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 2880,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 19,
+                              "pitch": {
+                                "class": "C",
+                                "accidental": 0,
+                                "octave": 5
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 41,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "number": 9,
+                "start": 30720,
+                "length": 3840,
+                "time": {
+                  "numerator": 4,
+                  "denominator": 4
+                },
+                "key": {
+                  "fifths": -3,
+                  "minor": false
+                },
+                "voices": [
+                  {
+                    "id": 1,
+                    "events": [
+                      {
+                        "offset": 0,
+                        "duration": {
+                          "denominator": 2,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 20,
+                              "pitch": {
+                                "class": "B",
+                                "accidental": -1,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 43,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 1920,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 21,
+                              "pitch": {
+                                "class": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 45,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 2880,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 22,
+                              "pitch": {
+                                "class": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 47,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "number": 10,
+                "start": 34560,
+                "length": 3840,
+                "time": {
+                  "numerator": 4,
+                  "denominator": 4
+                },
+                "key": {
+                  "fifths": -3,
+                  "minor": false
+                },
+                "voices": [
+                  {
+                    "id": 1,
+                    "events": [
+                      {
+                        "offset": 0,
+                        "duration": {
+                          "denominator": 2,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 23,
+                              "pitch": {
+                                "class": "A",
+                                "accidental": -1,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 49,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 1920,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 24,
+                              "pitch": {
+                                "class": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 51,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 2880,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 25,
+                              "pitch": {
+                                "class": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 53,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "number": 11,
+                "start": 38400,
+                "length": 3840,
+                "time": {
+                  "numerator": 4,
+                  "denominator": 4
+                },
+                "key": {
+                  "fifths": -3,
+                  "minor": false
+                },
+                "voices": [
+                  {
+                    "id": 1,
+                    "events": [
+                      {
+                        "offset": 0,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 1,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 26,
+                              "pitch": {
+                                "class": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 55,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 1440,
+                        "duration": {
+                          "denominator": 8,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 27,
+                              "pitch": {
+                                "class": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 57,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 1920,
+                        "duration": {
+                          "denominator": 8,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 28,
+                              "pitch": {
+                                "class": "E",
+                                "accidental": -1,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 59,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "begin"
+                      },
+                      {
+                        "offset": 2400,
+                        "duration": {
+                          "denominator": 8,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 29,
+                              "pitch": {
+                                "class": "D",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 61,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "end"
+                      },
+                      {
+                        "offset": 2880,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 30,
+                              "pitch": {
+                                "class": "C",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 63,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "number": 12,
+                "start": 42240,
+                "length": 3840,
+                "time": {
+                  "numerator": 4,
+                  "denominator": 4
+                },
+                "key": {
+                  "fifths": -3,
+                  "minor": false
+                },
+                "voices": [
+                  {
+                    "id": 1,
+                    "events": [
+                      {
+                        "offset": 0,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 31,
+                              "pitch": {
+                                "class": "D",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 65,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 960,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 32,
+                              "pitch": {
+                                "class": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 67,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 1920,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 33,
+                              "pitch": {
+                                "class": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 69,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 2880,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 34,
+                              "pitch": {
+                                "class": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 71,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "number": 13,
+                "start": 46080,
+                "length": 3840,
+                "time": {
+                  "numerator": 4,
+                  "denominator": 4
+                },
+                "key": {
+                  "fifths": -3,
+                  "minor": false
+                },
+                "voices": [
+                  {
+                    "id": 1,
+                    "events": [
+                      {
+                        "offset": 0,
+                        "duration": {
+                          "denominator": 2,
+                          "dots": 1,
+                          "tuplet": null
+                        },
+                        "kind": {
+                          "Chord": [
+                            {
+                              "id": 35,
+                              "pitch": {
+                                "class": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              },
+                              "velocity": 96,
+                              "source": {
+                                "track": 1,
+                                "event": 73,
+                                "channel": 0
+                              },
+                              "tie_from": false,
+                              "tie_to": false
+                            }
+                          ]
+                        },
+                        "beam": "none"
+                      },
+                      {
+                        "offset": 2880,
+                        "duration": {
+                          "denominator": 4,
+                          "dots": 0,
+                          "tuplet": null
+                        },
+                        "kind": "Rest",
+                        "beam": "none"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "tempos": [
+      {
+        "tick": 0,
+        "value": 600000,
+        "origin": "extracted"
+      }
+    ],
+    "warnings": [],
+    "assignment_origin": "inferred"
+  },
+  "timing": [
+    {
+      "id": 0,
+      "midi": 60,
+      "track": 1,
+      "original_start": 2880.0,
+      "original_end": 3840.0,
+      "start": 2880,
+      "end": 3840,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 1,
+      "midi": 65,
+      "track": 1,
+      "original_start": 3840.0,
+      "original_end": 4800.0,
+      "start": 3840,
+      "end": 4800,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 2,
+      "midi": 67,
+      "track": 1,
+      "original_start": 4800.0,
+      "original_end": 5760.0,
+      "start": 4800,
+      "end": 5760,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 3,
+      "midi": 68,
+      "track": 1,
+      "original_start": 5760.0,
+      "original_end": 6720.0,
+      "start": 5760,
+      "end": 6720,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 4,
+      "midi": 65,
+      "track": 1,
+      "original_start": 6720.0,
+      "original_end": 7680.0,
+      "start": 6720,
+      "end": 7680,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 5,
+      "midi": 67,
+      "track": 1,
+      "original_start": 7680.0,
+      "original_end": 9600.0,
+      "start": 7680,
+      "end": 9600,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 6,
+      "midi": 60,
+      "track": 1,
+      "original_start": 9600.0,
+      "original_end": 10560.0,
+      "start": 9600,
+      "end": 10560,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 7,
+      "midi": 60,
+      "track": 1,
+      "original_start": 10560.0,
+      "original_end": 11520.0,
+      "start": 10560,
+      "end": 11520,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 8,
+      "midi": 65,
+      "track": 1,
+      "original_start": 11520.0,
+      "original_end": 13440.0,
+      "start": 11520,
+      "end": 13440,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 9,
+      "midi": 67,
+      "track": 1,
+      "original_start": 13440.0,
+      "original_end": 15360.0,
+      "start": 13440,
+      "end": 15360,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 10,
+      "midi": 60,
+      "track": 1,
+      "original_start": 15360.0,
+      "original_end": 19200.0,
+      "start": 15360,
+      "end": 19200,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 11,
+      "midi": 72,
+      "track": 1,
+      "original_start": 19200.0,
+      "original_end": 21120.0,
+      "start": 19200,
+      "end": 21120,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 12,
+      "midi": 72,
+      "track": 1,
+      "original_start": 21120.0,
+      "original_end": 22080.0,
+      "start": 21120,
+      "end": 22080,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 13,
+      "midi": 70,
+      "track": 1,
+      "original_start": 22080.0,
+      "original_end": 23040.0,
+      "start": 22080,
+      "end": 23040,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 14,
+      "midi": 68,
+      "track": 1,
+      "original_start": 23040.0,
+      "original_end": 25920.0,
+      "start": 23040,
+      "end": 25920,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 15,
+      "midi": 67,
+      "track": 1,
+      "original_start": 25920.0,
+      "original_end": 26880.0,
+      "start": 25920,
+      "end": 26880,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 16,
+      "midi": 68,
+      "track": 1,
+      "original_start": 26880.0,
+      "original_end": 27840.0,
+      "start": 26880,
+      "end": 27840,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 17,
+      "midi": 70,
+      "track": 1,
+      "original_start": 27840.0,
+      "original_end": 28800.0,
+      "start": 27840,
+      "end": 28800,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 18,
+      "midi": 72,
+      "track": 1,
+      "original_start": 28800.0,
+      "original_end": 29760.0,
+      "start": 28800,
+      "end": 29760,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 19,
+      "midi": 72,
+      "track": 1,
+      "original_start": 29760.0,
+      "original_end": 30720.0,
+      "start": 29760,
+      "end": 30720,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 20,
+      "midi": 70,
+      "track": 1,
+      "original_start": 30720.0,
+      "original_end": 32640.0,
+      "start": 30720,
+      "end": 32640,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 21,
+      "midi": 67,
+      "track": 1,
+      "original_start": 32640.0,
+      "original_end": 33600.0,
+      "start": 32640,
+      "end": 33600,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 22,
+      "midi": 67,
+      "track": 1,
+      "original_start": 33600.0,
+      "original_end": 34560.0,
+      "start": 33600,
+      "end": 34560,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 23,
+      "midi": 68,
+      "track": 1,
+      "original_start": 34560.0,
+      "original_end": 36480.0,
+      "start": 34560,
+      "end": 36480,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 24,
+      "midi": 65,
+      "track": 1,
+      "original_start": 36480.0,
+      "original_end": 37440.0,
+      "start": 36480,
+      "end": 37440,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 25,
+      "midi": 65,
+      "track": 1,
+      "original_start": 37440.0,
+      "original_end": 38400.0,
+      "start": 37440,
+      "end": 38400,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 26,
+      "midi": 67,
+      "track": 1,
+      "original_start": 38400.0,
+      "original_end": 39840.0,
+      "start": 38400,
+      "end": 39840,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 27,
+      "midi": 65,
+      "track": 1,
+      "original_start": 39840.0,
+      "original_end": 40320.0,
+      "start": 39840,
+      "end": 40320,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 28,
+      "midi": 63,
+      "track": 1,
+      "original_start": 40320.0,
+      "original_end": 40800.0,
+      "start": 40320,
+      "end": 40800,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 29,
+      "midi": 62,
+      "track": 1,
+      "original_start": 40800.0,
+      "original_end": 41280.0,
+      "start": 40800,
+      "end": 41280,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 30,
+      "midi": 60,
+      "track": 1,
+      "original_start": 41280.0,
+      "original_end": 42240.0,
+      "start": 41280,
+      "end": 42240,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 31,
+      "midi": 62,
+      "track": 1,
+      "original_start": 42240.0,
+      "original_end": 43200.0,
+      "start": 42240,
+      "end": 43200,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 32,
+      "midi": 65,
+      "track": 1,
+      "original_start": 43200.0,
+      "original_end": 44160.0,
+      "start": 43200,
+      "end": 44160,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 33,
+      "midi": 65,
+      "track": 1,
+      "original_start": 44160.0,
+      "original_end": 45120.0,
+      "start": 44160,
+      "end": 45120,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 34,
+      "midi": 64,
+      "track": 1,
+      "original_start": 45120.0,
+      "original_end": 46080.0,
+      "start": 45120,
+      "end": 46080,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    },
+    {
+      "id": 35,
+      "midi": 65,
+      "track": 1,
+      "original_start": 46080.0,
+      "original_end": 48960.0,
+      "start": 46080,
+      "end": 48960,
+      "hand": null,
+      "voice": 1,
+      "origin": "inferred"
+    }
+  ]
+}
