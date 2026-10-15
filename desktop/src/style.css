@@ -99,3 +99,110 @@ input[type=checkbox], input[type=range] { accent-color: #6e609c; }
   .toolbar-actions { gap: 0; }
   .welcome h2 { font-size: 32px; }
 }
+
+
+/* Follow the OS preference live; paper and exported notation retain their ink. */
+:root { color-scheme: light; }
+.paper { color-scheme: light; background: #fff; color: #000; }
+
+:root[data-appearance="dark"] {
+    color-scheme:dark;
+    color: #eeeaf6;
+    background: #1b1922;
+    --ink: #eeeaf6;
+    --muted: #b9b1c7;
+    --border: #494251;
+    --green: #c6b4f3;
+    --cream: #27232e;
+    --studio-panel: #23212b;
+    --studio-inset: #2b2734;
+    --studio-control: #302b3b;
+    --studio-hover: #3d354c;
+    --studio-selection: #443653;
+    --studio-accent: #c6b4f3;
+  }
+
+:root[data-appearance="dark"] button:hover:not(:disabled) { background: var(--studio-hover); }
+
+:root[data-appearance="dark"] button:focus-visible, :root[data-appearance="dark"] input:focus-visible, :root[data-appearance="dark"] select:focus-visible, :root[data-appearance="dark"] a:focus-visible {
+    outline-color: var(--studio-accent);
+  }
+
+:root[data-appearance="dark"] input, :root[data-appearance="dark"] select, :root[data-appearance="dark"] .field select, :root[data-appearance="dark"] .field input {
+    background: var(--studio-control);
+    color: var(--ink);
+    border-color: var(--border);
+  }
+
+:root[data-appearance="dark"] input::placeholder { color: var(--muted); opacity: 1; }
+
+:root[data-appearance="dark"] input[type=checkbox], :root[data-appearance="dark"] input[type=range] { accent-color: var(--studio-accent); }
+
+:root[data-appearance="dark"] .secondary, :root[data-appearance="dark"] .header-right button, :root[data-appearance="dark"] .octave-strip button, :root[data-appearance="dark"] .shape-gallery button, :root[data-appearance="dark"] .preset-cards button {
+    background: var(--studio-control);
+    border-color: var(--border);
+  }
+
+:root[data-appearance="dark"] .primary { background: var(--studio-accent); border-color: var(--studio-accent); color: #261c36; }
+
+:root[data-appearance="dark"] .primary:hover:not(:disabled) { background: #d5c6fa; border-color: #d5c6fa; }
+
+:root[data-appearance="dark"] .text-button, :root[data-appearance="dark"] .score-footer button { color: var(--studio-accent); }
+
+:root[data-appearance="dark"] .text-button:hover:not(:disabled) { background: transparent; }
+
+:root[data-appearance="dark"] .quiet.active, :root[data-appearance="dark"] .preview-controls .active, :root[data-appearance="dark"] .note-list button.selected, :root[data-appearance="dark"] .settings-body>nav button.selected, :root[data-appearance="dark"] .octave-strip button.selected, :root[data-appearance="dark"] .shape-gallery button.selected, :root[data-appearance="dark"] .preset-cards button.selected {
+    background: var(--studio-selection);
+    color: #e4d5ff;
+    border-color: #a48bc9;
+  }
+
+:root[data-appearance="dark"] .app-header, :root[data-appearance="dark"] .score-toolbar, :root[data-appearance="dark"] .score-footer, :root[data-appearance="dark"] .inspector, :root[data-appearance="dark"] .settings-window {
+    background: var(--studio-panel);
+    border-color: var(--border);
+  }
+
+:root[data-appearance="dark"] .sidebar, :root[data-appearance="dark"] .preview-controls, :root[data-appearance="dark"] .settings-body>nav { background: var(--studio-inset); }
+
+:root[data-appearance="dark"] .brand, :root[data-appearance="dark"] .welcome h2, :root[data-appearance="dark"] .settings-content h3 { color: var(--ink); }
+
+:root[data-appearance="dark"] .brand-name>span { color: #e6b38d; }
+
+:root[data-appearance="dark"] .brand small, :root[data-appearance="dark"] .studio-label, :root[data-appearance="dark"] .offline, :root[data-appearance="dark"] .eyebrow, :root[data-appearance="dark"] .field, :root[data-appearance="dark"] .track, :root[data-appearance="dark"] .file-card small, :root[data-appearance="dark"] .track small, :root[data-appearance="dark"] .recent button, :root[data-appearance="dark"] .sidebar-footer p, :root[data-appearance="dark"] .sidebar-footer>small, :root[data-appearance="dark"] .palette-key>span, :root[data-appearance="dark"] .score-subtitle, :root[data-appearance="dark"] .score-footer, :root[data-appearance="dark"] .welcome .eyebrow, :root[data-appearance="dark"] .welcome p, :root[data-appearance="dark"] .welcome>small, :root[data-appearance="dark"] .settings-body>nav button, :root[data-appearance="dark"] .settings-tip, :root[data-appearance="dark"] .settings-tip span, :root[data-appearance="dark"] .colour-entry>strong small, :root[data-appearance="dark"] .shape-gallery small, :root[data-appearance="dark"] .preset-cards small, :root[data-appearance="dark"] .octave-strip button span, :root[data-appearance="dark"] .check-field { color: var(--muted); }
+
+:root[data-appearance="dark"] .sidebar-footer p strong { color: var(--ink); }
+
+:root[data-appearance="dark"] .divider { background: var(--border); }
+
+:root[data-appearance="dark"] .file-icon { background: var(--studio-selection); border-color: var(--border); color: #d0bae8; }
+
+:root[data-appearance="dark"] .preview-scroll {
+    background-color: #1b1922;
+    background-image: radial-gradient(#3e3749 .65px, transparent .65px);
+  }
+
+:root[data-appearance="dark"] .paper { box-shadow: 0 2px 5px #0004, 0 14px 42px #0005; }
+
+:root[data-appearance="dark"] .clef { color: var(--muted); }
+
+:root[data-appearance="dark"] .staff-lines {
+    background: repeating-linear-gradient(to bottom, transparent 0px, transparent 15px, #91869f 15px, #91869f 16px);
+  }
+
+:root[data-appearance="dark"] .selected-note { background: var(--studio-inset); border-color: var(--border); }
+
+:root[data-appearance="dark"] .colour-entry { border-color: var(--border); }
+
+:root[data-appearance="dark"] .settings-overlay { background: #0c0914aa; }
+
+:root[data-appearance="dark"] .render-status { background: var(--studio-panel); border-color: var(--border); color: var(--ink); }
+
+:root[data-appearance="dark"] .spinner { border-color: var(--border); border-top-color: var(--studio-accent); }
+
+:root[data-appearance="dark"] .warnings { background: #362d1f; border-color: #68563b; }
+
+:root[data-appearance="dark"] .warnings-toggle, :root[data-appearance="dark"] .warnings-content { color: #e5c88f; }
+
+:root[data-appearance="dark"] .message.error { background: #40252d; color: #ffbeb9; border-color: #87505a; }
+
+:root[data-appearance="dark"] .message.notice { background: #22362e; color: #b1dec5; border-color: #496b59; }

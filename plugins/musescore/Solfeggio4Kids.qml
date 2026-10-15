@@ -23,6 +23,9 @@ MuseScore {
     property string exportedPdf: ""
     property bool failed: false
 
+    // Use the host Qt palette so native light/dark changes propagate to the dialog.
+    SystemPalette { id: hostPalette; colorGroup: SystemPalette.Active }
+
     FileIO { id: io }
     QProcess { id: renderer }
 
@@ -121,13 +124,13 @@ MuseScore {
 
     Rectangle {
         anchors.fill: parent
-        color: "#f5f4ef"
+        color: hostPalette.window
         ColumnLayout {
             anchors.fill: parent
             anchors.margins: 26
             spacing: 12
-            Label { text: "Solfeggio4Kids"; color: "#202d36"; font.pixelSize: 26; font.bold: true }
-            Label { text: "A little colour. A clearer score."; color: "#596c76"; font.pixelSize: 15 }
+            Label { text: "Solfeggio4Kids"; color: hostPalette.windowText; font.pixelSize: 26; font.bold: true }
+            Label { text: "A little colour. A clearer score."; color: hostPalette.windowText; font.pixelSize: 15 }
             Row {
                 spacing: 7
                 Repeater {
@@ -135,14 +138,14 @@ MuseScore {
                     Rectangle { required property string modelData; width: 22; height: 10; radius: 5; color: modelData }
                 }
             }
-            Label { text: "Converter executable"; color: "#202d36"; font.bold: true }
+            Label { text: "Converter executable"; color: hostPalette.windowText; font.bold: true }
             TextField { id: executable; objectName: "executable"; text: "solfeggio4kids"; placeholderText: "/home/you/.cargo/bin/solfeggio4kids"; Layout.fillWidth: true; enabled: !plugin.busy; selectByMouse: true }
             RowLayout {
                 Layout.fillWidth: true
-                Label { text: "Profile"; color: "#202d36"; font.bold: true }
+                Label { text: "Profile"; color: hostPalette.windowText; font.bold: true }
                 TextField { id: profile; objectName: "profile"; text: "first-steps"; Layout.fillWidth: true; enabled: !plugin.busy; selectByMouse: true }
             }
-            Label { text: "Save PDF to"; color: "#202d36"; font.bold: true }
+            Label { text: "Save PDF to"; color: hostPalette.windowText; font.bold: true }
             TextField { id: outputPath; objectName: "outputPath"; Layout.fillWidth: true; enabled: !plugin.busy; selectByMouse: true }
             RowLayout {
                 CheckBox { id: svg; text: "Also save vector SVG"; checked: true; enabled: !plugin.busy }
@@ -152,7 +155,7 @@ MuseScore {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
-                TextArea { text: plugin.status; readOnly: true; selectByMouse: true; wrapMode: TextEdit.Wrap; color: plugin.failed ? "#a52d35" : "#43545e"; background: Rectangle { color: "#ffffff"; radius: 8 } }
+                TextArea { text: plugin.status; readOnly: true; selectByMouse: true; wrapMode: TextEdit.Wrap; color: plugin.failed ? (hostPalette.base.hslLightness < 0.5 ? "#ffb4ab" : "#a52d35") : hostPalette.text; background: Rectangle { color: hostPalette.base; radius: 8 } }
             }
             RowLayout {
                 Layout.fillWidth: true

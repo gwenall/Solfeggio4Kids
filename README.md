@@ -47,7 +47,60 @@ MIDI describes a performance: spelling, rhythms, voices, and hands may need inte
 
 ### Desktop
 
-Install the [Linux native prerequisites](docs/linux-build.md), then run:
+Install the native dependencies **before** running `npm run tauri dev`.
+`npm ci` installs JavaScript dependencies; GTK/WebKitGTK are system packages.
+
+#### Linux dependencies
+
+| Dependency | Purpose |
+| --- | --- |
+| Rust 1.90+ and a C/C++ build toolchain | Compile the CLI and Tauri desktop host. |
+| Node.js 22.12+ or 24+ and npm | Build and develop the Svelte interface. |
+| GTK3, WebKitGTK **4.1**, and JavaScriptCoreGTK **4.1** | Display the desktop interface; required at build time and runtime. |
+| `pkg-config` (`pkgconf` on Arch) | Locate native headers and libraries during the Rust build. |
+| LilyPond **2.26+** | Generate previews, PDF, and SVG from the CLI, GUI, and plugin. |
+
+**Arch Linux:**
+
+```sh
+sudo pacman -S --needed base-devel pkgconf webkit2gtk-4.1 openssl \
+  appmenu-gtk-module libappindicator-gtk3 librsvg xdotool xdg-utils \
+  ttf-dejavu lilypond
+```
+
+The `webkit2gtk-4.1` package supplies both `webkit2gtk-4.1.pc` and
+`javascriptcoregtk-4.1.pc`, plus the WebKit helper executables.
+LilyPond installed by the package manager is found automatically on `PATH`.
+
+**Debian/Ubuntu:**
+
+```sh
+sudo apt update
+sudo apt install build-essential pkg-config libwebkit2gtk-4.1-dev \
+  libssl-dev libxdo-dev libayatana-appindicator3-dev librsvg2-dev \
+  libgtk-3-dev xdg-utils fonts-dejavu-core
+```
+
+Install LilyPond separately and check that it is **2.26 or newer**; some
+distribution versions ship an older release. The [Linux build guide](docs/linux-build.md)
+explains a permanent manual installation when needed. Package lists follow
+[Tauri's Linux prerequisites](https://v2.tauri.app/start/prerequisites/).
+
+**Verify the installation:**
+
+```sh
+pkg-config --modversion webkit2gtk-4.1 javascriptcoregtk-4.1
+lilypond --version
+```
+
+Both `pkg-config` lookups must succeed before building the desktop app.
+Install the full WebKitGTK runtime through the package manager: pointing
+`LD_LIBRARY_PATH` at copied libraries does not install its helper executables.
+Normal startup needs no temporary paths or native-library overrides.
+
+#### Run the GUI
+
+From the repository root:
 
 ```sh
 cd desktop
@@ -58,6 +111,18 @@ npm run tauri dev
 For a packaged build, use `npm run tauri build`. LilyPond remains a separate local dependency. Linux is the primary platform; Windows/macOS packages and clean-machine installation still need release testing.
 
 Open a MIDI file, choose a notation profile, and preview the result. Settings provide colour pickers, an octave-shape gallery, fixed-do/letter naming, and page layout controls. Selecting a note opens hand and voice corrections. PDF export uses the same rendered score as the preview.
+
+#### Dependency troubleshooting
+
+- **`webkit2gtk-4.1.pc` or `javascriptcoregtk-4.1.pc` not found:** install
+  `webkit2gtk-4.1` on Arch, or `libwebkit2gtk-4.1-dev` on Debian/Ubuntu,
+  then rerun the verification commands above.
+- **`WebKitNetworkProcess` cannot be spawned:** the native runtime is missing
+  or incomplete. Reinstall the system WebKitGTK package, including its helper
+  executables; copying shared libraries alone is insufficient.
+- **LilyPond not found:** install LilyPond on `PATH`, or set
+  `SOLFEGGIO4KIDS_LILYPOND` to a permanent executable location as described
+  in the [Linux build guide](docs/linux-build.md).
 
 ### MuseScore Studio
 
@@ -72,9 +137,6 @@ Settings live in `~/.config/solfeggio4kids/settings.toml`, or under `$XDG_CONFIG
 ```sh
 solfeggio4kids profiles validate custom.toml
 solfeggio4kids profiles import custom.toml my-piano
-python3 scripts/generate-fixtures.py
-cargo build --locked -p solfeggio4kids-cli
-python3 scripts/render-examples.py
 ```
 
 Try the [Baa Baa Black Sheep large-print PDF](tests/artifacts/baa-baa-black-sheep-first-steps.pdf), [two-hand piano example](tests/artifacts/two-hand-piano.pdf), or [nine-shape engraving study](tests/artifacts/engraving-study.pdf). Matching SVGs, score reports, and MusicXML exports are in [tests/artifacts](tests/artifacts/README.md).
@@ -111,6 +173,8 @@ cargo test --locked -p engraving --test pipeline -- --include-ignored
 
 The last command requires LilyPond. In `desktop/`, run `npm run build`, `npm test`, and `npm run test:e2e`. Browser tests require a host that permits Chromium processes. Tests check note conservation, musical timing, profiles, accidental spelling, custom noteheads, and vector export. [Validation notes](docs/validation.md) record completed checks and host-dependent limitations.
 
+Fixture and example regeneration is an optional contributor task; see [development scripts](scripts/README.md). Python is not required to build or run the Rust CLI or desktop application.
+
 Contributions should keep musical data separate from presentation, report unsupported notation clearly, and include tests for nontrivial musical transformations. Add a focused description and relevant validation to pull requests.
 
 ## License
@@ -119,6 +183,6 @@ Contributions should keep musical data separate from presentation, report unsupp
 
 ## Desktop preview
 
-The built interface displaying an actual score generated by the Rust engraving pipeline. See [validation notes](docs/validation.md) for capture details.
+The interface follows your system’s light or dark appearance. Dark mode keeps the printable score on white paper with its original note colours. The screenshot shows the built interface displaying an actual score generated by the Rust engraving pipeline. See [validation notes](docs/validation.md) for capture details.
 
-![Solfeggio4Kids desktop application with a coloured sheet-music preview](docs/images/solfeggio4kids-desktop.png)
+![Solfeggio4Kids in dark mode with a coloured sheet-music preview on white paper](docs/images/solfeggio4kids-desktop-dark.png)

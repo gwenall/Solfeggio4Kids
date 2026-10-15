@@ -4,7 +4,46 @@
 
 Use the commands in the repository README and the [Tauri Linux prerequisites](https://v2.tauri.app/start/prerequisites/). Tested toolchains are Rust 1.96, Node 26 and LilyPond 2.26. Rust 2024 is enabled. Lockfiles are committed for Cargo and npm. The desktop needs GTK3, WebKitGTK 4.1, libsoup3, libxdo and a text font; the CLI only needs Rust and the external engraver.
 
-Install LilyPond from a distribution that supplies 2.26+, or unpack its official generic Linux archive and add its `bin/` directory to PATH. You can also launch Solfeggio4Kids with `SOLFEGGIO4KIDS_LILYPOND=/absolute/path/to/lilypond`. This override identifies an executable; it is never interpreted as a shell command. Paths containing spaces work.
+The README lists Arch Linux and Debian/Ubuntu installation commands. Install
+native packages before running `npm run tauri dev`, then verify them:
+
+```sh
+pkg-config --modversion webkit2gtk-4.1 javascriptcoregtk-4.1
+lilypond --version
+```
+
+Arch's `webkit2gtk-4.1` supplies the libraries, both `.pc` files and the WebKit
+helper processes. Debian/Ubuntu needs `libwebkit2gtk-4.1-dev` for development.
+If either `.pc` file is missing, install the corresponding package. A missing
+`WebKitNetworkProcess` means the runtime is incomplete; adding a library search
+path does not install these helper executables.
+
+### Permanent LilyPond installation
+
+Prefer the system package when it provides LilyPond 2.26 or newer. For example,
+on Arch:
+
+```sh
+sudo pacman -S --needed webkit2gtk-4.1 lilypond
+```
+
+Solfeggio4Kids then finds `lilypond` on `PATH`; no environment override is
+needed to launch the desktop app or CLI.
+
+If your distribution supplies an older LilyPond, unpack its
+[official generic archive](https://lilypond.org/download.html) into a permanent
+location, such as `~/.local/opt/lilypond-2.26.0/`. Add its executable directory
+to your shell startup file (`~/.zshrc` for zsh), using the version you installed:
+
+```sh
+export PATH="$HOME/.local/opt/lilypond-2.26.0/bin:$PATH"
+```
+
+Open a new terminal and verify `lilypond --version`. Alternatively, set
+`SOLFEGGIO4KIDS_LILYPOND` to that installation's absolute executable path.
+This override identifies an executable and is never interpreted as a shell
+command; paths containing spaces work. Normal installation does not depend on
+`/tmp`, `LD_LIBRARY_PATH`, or a custom `PKG_CONFIG_PATH`.
 
 ## Build
 

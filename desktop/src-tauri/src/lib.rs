@@ -1,4 +1,6 @@
 //! Thin desktop adapter. All musical transformations are performed by workspace libraries.
+mod appearance;
+
 use configuration::Settings;
 use engraving::{Engraver, RenderedScore, lilypond::LilyPond};
 use midi_import::{ImportedMidi, TrackInfo};
@@ -329,7 +331,13 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(DesktopState::default())
+        .manage(appearance::SystemAppearance::default())
+        .setup(|app| {
+            appearance::install(app);
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
+            appearance::system_appearance,
             bootstrap,
             factory_defaults,
             save_settings,

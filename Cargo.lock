@@ -3094,6 +3094,7 @@ version = "0.1.0"
 dependencies = [
  "configuration",
  "engraving",
+ "gtk",
  "midi-import",
  "music-core",
  "notation-style",
@@ -3900,6 +3901,7 @@ dependencies = [
  "midi-import",
  "music-core",
  "serde",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 

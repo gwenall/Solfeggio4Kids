@@ -23,6 +23,42 @@ pub struct Options {
     /// Empty means all tracks. Manual corrections address stable MIDI note-on IDs.
     pub tracks: Vec<u16>,
     pub assignments: BTreeMap<NoteId, Assignment>,
+    /// Written lengths replace automatic end timing, preserving quantized starts.
+    /// One correction applies to every tied fragment of the source MIDI note.
+    pub durations: BTreeMap<NoteId, NoteDuration>,
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum NoteValue {
+    Whole,
+    Half,
+    Quarter,
+    Eighth,
+    Sixteenth,
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct NoteDuration {
+    pub value: NoteValue,
+    #[serde(default)]
+    pub dots: u8,
+}
+impl NoteDuration {
+    fn ticks(self) -> Result<u32, TranscriptionError> {
+        Duration {
+            denominator: match self.value {
+                NoteValue::Whole => 1,
+                NoteValue::Half => 2,
+                NoteValue::Quarter => 4,
+                NoteValue::Eighth => 8,
+                NoteValue::Sixteenth => 16,
+            },
+            dots: self.dots,
+            tuplet: None,
+        }
+        .ticks()
+        .map_err(|_| TranscriptionError("Manual duration must have zero, one or two dots".into()))
+    }
 }
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -120,8 +156,18 @@ pub fn transcribe(
             ));
         }
     }
+    for (id, duration) in &options.durations {
+        if !known_ids.contains(id) {
+            return Err(TranscriptionError(format!(
+                "Duration correction refers to unknown note {}",
+                id.0
+            )));
+        }
+        duration.ticks()?;
+    }
     let mut warnings = midi.warnings.clone();
     let mut short = vec![];
+    let mut shortened = vec![];
     let mut notes = Vec::new();
     for note in &midi.notes {
         if !options.tracks.is_empty() && !options.tracks.contains(&note.source.track) {
@@ -137,11 +183,30 @@ pub fn transcribe(
         } else {
             note.end
         };
-        let mut end = quantize(
-            original_end,
-            settings.transcription.quantization,
-            settings.transcription.strength,
-        );
+        let mut end = if let Some(duration) = options.durations.get(&note.id) {
+            let end = start.checked_add(duration.ticks()?).ok_or_else(|| {
+                TranscriptionError(format!(
+                    "Duration correction overflows timing for note {}",
+                    note.id.0
+                ))
+            })?;
+            if end
+                < quantize(
+                    original_end,
+                    settings.transcription.quantization,
+                    settings.transcription.strength,
+                )
+            {
+                shortened.push(note.id);
+            }
+            end
+        } else {
+            quantize(
+                original_end,
+                settings.transcription.quantization,
+                settings.transcription.strength,
+            )
+        };
         if end <= start {
             end = start + 60;
             short.push(note.id);
@@ -162,6 +227,9 @@ pub fn transcribe(
     }
     if !short.is_empty() {
         warnings.push(Warning::new("short-note","Some notes became too short after quantization. They were retained as 64th notes; review their timing.").for_notes(short));
+    }
+    if !shortened.is_empty() {
+        warnings.push(Warning::new("shortened-duration", "Some manual durations are shorter than the automatically quantized notes. Following notes keep their start times; any gap is written as a rest.").for_notes(shortened));
     }
     if settings.transcription.strength < 1.0 {
         warnings.push(Warning::new("partial-quantization","Partial quantization retains performance timing to a 1/48-quarter grid. Very small tuplets may appear; full strength is usually easier to read."));
@@ -792,6 +860,160 @@ mod tests {
                 .iter()
                 .flat_map(|v| &v.events)
                 .any(|e| e.duration.tuplet.is_some())
+        );
+    }
+    fn note_events(score: &Score, id: NoteId) -> Vec<&Event> {
+        score
+            .parts
+            .iter()
+            .flat_map(|p| &p.staves)
+            .flat_map(|s| &s.measures)
+            .flat_map(|m| &m.voices)
+            .flat_map(|v| &v.events)
+            .filter(
+                |e| matches!(&e.kind, EventKind::Chord(notes) if notes.iter().any(|n| n.id == id)),
+            )
+            .collect()
+    }
+    #[test]
+    fn half_note_correction_replaces_tied_tuplets_without_changing_flats_or_other_notes() {
+        let mut input = midi(&[(70, 0, 1760, 0), (65, 1920, 2880, 0)]);
+        input.keys.push(Change {
+            tick: 0,
+            value: KeySignature {
+                fifths: -1,
+                minor: false,
+            },
+            origin: Origin::Extracted,
+        });
+        let settings = Settings::default();
+        let automatic = transcribe(&input, &settings, &Options::default(), "test").unwrap();
+        assert!(note_events(&automatic.score, NoteId(0)).len() > 1);
+        assert!(
+            note_events(&automatic.score, NoteId(0))
+                .iter()
+                .any(|e| e.duration.tuplet.is_some())
+        );
+        let options: Options =
+            serde_json::from_str(r#"{"durations":{"0":{"value":"half","dots":0}}}"#).unwrap();
+        let corrected = transcribe(&input, &settings, &options, "test").unwrap();
+        let events = note_events(&corrected.score, NoteId(0));
+        assert_eq!(events.len(), 1);
+        assert_eq!(events[0].duration, Duration::new(2));
+        let EventKind::Chord(notes) = &events[0].kind else {
+            panic!("expected note")
+        };
+        assert!(!notes[0].tie_from && !notes[0].tie_to);
+        assert_eq!(notes[0].pitch.class, PitchClass::B);
+        assert_eq!(notes[0].pitch.accidental, -1);
+        assert_eq!(corrected.timing[0].start, automatic.timing[0].start);
+        assert_eq!(corrected.timing[0].end, 1920);
+        assert_eq!(corrected.timing[1].start, automatic.timing[1].start);
+        assert_eq!(corrected.timing[1].end, automatic.timing[1].end);
+        assert_eq!(corrected.timing.len(), input.notes.len());
+    }
+    #[test]
+    fn corrected_durations_preserve_overlaps_and_split_only_at_musical_boundaries() {
+        let input = midi(&[(60, 2880, 4640, 0), (64, 3840, 4800, 0)]);
+        let options: Options =
+            serde_json::from_str(r#"{"durations":{"0":{"value":"half"}}}"#).unwrap();
+        let corrected = transcribe(&input, &Settings::default(), &options, "test").unwrap();
+        assert_eq!(corrected.timing[0].start, 2880);
+        assert_eq!(corrected.timing[0].end, 4800);
+        assert_ne!(corrected.timing[0].voice, corrected.timing[1].voice);
+        assert_eq!(corrected.timing.len(), 2);
+        let events = note_events(&corrected.score, NoteId(0));
+        assert_eq!(events.len(), 2);
+        assert!(events.iter().all(|e| e.duration == Duration::new(4)));
+        assert_eq!(
+            events
+                .iter()
+                .map(|e| e.duration.ticks().unwrap())
+                .sum::<u32>(),
+            1920
+        );
+    }
+    #[test]
+    fn shorter_duration_creates_a_rest_without_moving_or_removing_the_next_note() {
+        let input = midi(&[(60, 0, 1920, 0), (64, 1920, 2880, 0)]);
+        let options: Options =
+            serde_json::from_str(r#"{"durations":{"0":{"value":"quarter"}}}"#).unwrap();
+        let corrected = transcribe(&input, &Settings::default(), &options, "test").unwrap();
+        assert_eq!(corrected.timing.len(), 2);
+        assert_eq!(corrected.timing[0].end, 960);
+        assert_eq!(corrected.timing[1].start, 1920);
+        assert!(
+            corrected
+                .score
+                .warnings
+                .iter()
+                .any(|w| w.code == "shortened-duration" && w.notes == vec![NoteId(0)])
+        );
+        assert!(
+            corrected.score.parts[0].staves[0].measures[0].voices[0]
+                .events
+                .iter()
+                .any(|e| {
+                    e.offset == 960
+                        && e.duration == Duration::new(4)
+                        && matches!(e.kind, EventKind::Rest)
+                })
+        );
+    }
+    #[test]
+    fn duration_corrections_are_strict_and_legacy_assignments_still_load() {
+        let legacy: Options =
+            serde_json::from_str(r#"{"tracks":[],"assignments":{"0":{"hand":"left","voice":2}}}"#)
+                .unwrap();
+        assert!(legacy.durations.is_empty());
+        let mut options = legacy;
+        options.durations.insert(
+            NoteId(0),
+            NoteDuration {
+                value: NoteValue::Half,
+                dots: 1,
+            },
+        );
+        let saved = serde_json::to_string(&options).unwrap();
+        let restored: Options = serde_json::from_str(&saved).unwrap();
+        assert_eq!(
+            restored.durations[&NoteId(0)],
+            options.durations[&NoteId(0)]
+        );
+        assert_eq!(restored.assignments[&NoteId(0)].hand, Some(Hand::Left));
+        assert_eq!(restored.assignments[&NoteId(0)].voice, Some(VoiceId(2)));
+        let input = midi(&[(60, 0, 1760, 0)]);
+        let result = transcribe(&input, &Settings::default(), &restored, "test").unwrap();
+        assert_eq!(result.timing[0].end, 2880);
+        assert_eq!(result.timing[0].hand, Some(Hand::Left));
+        assert_eq!(result.timing[0].voice, VoiceId(2));
+        options.durations.get_mut(&NoteId(0)).unwrap().dots = 3;
+        assert!(
+            transcribe(&input, &Settings::default(), &options, "test")
+                .unwrap_err()
+                .to_string()
+                .contains("dots")
+        );
+        options.durations.clear();
+        options.durations.insert(
+            NoteId(99),
+            NoteDuration {
+                value: NoteValue::Half,
+                dots: 0,
+            },
+        );
+        assert!(
+            transcribe(&input, &Settings::default(), &options, "test")
+                .unwrap_err()
+                .to_string()
+                .contains("unknown note 99")
+        );
+        assert!(
+            serde_json::from_str::<Options>(r#"{"durations":{"0":{"value":"banana"}}}"#).is_err()
+        );
+        assert!(
+            serde_json::from_str::<Options>(r#"{"durations":{"0":{"value":"half","tuplet":3}}}"#)
+                .is_err()
         );
     }
     #[test]

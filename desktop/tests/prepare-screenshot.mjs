@@ -11,6 +11,8 @@ import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 
 const root = resolve(import.meta.dirname, '../..');
+const appearance = process.env.SOLFEGGIO4KIDS_SCREENSHOT_APPEARANCE || 'dark';
+if (!['light', 'dark'].includes(appearance)) throw new Error('Screenshot appearance must be light or dark');
 const directory = mkdtempSync(join(tmpdir(), 'solfeggio4kids-screenshot-'));
 const cli = process.env.SOLFEGGIO4KIDS_CLI || join(root, 'target/debug/solfeggio4kids');
 const env = { ...process.env, XDG_CONFIG_HOME: join(directory, 'config') };
@@ -38,9 +40,30 @@ const payload = {
   preview: { key: 1, pages: [readFileSync(join(directory, 'score.svg'), 'utf8')], timing: report.timing, spellings, warnings: report.score.warnings, staves: report.score.parts[0].staves.length, measures: report.score.parts[0].staves[0].measures.length, engraving_warnings: [] },
 };
 cpSync(join(root, 'desktop/dist'), join(directory, 'ui'), { recursive: true });
-const bridge = `<script>const data=${JSON.stringify(payload).replaceAll('<', '\\u003c')};window.__TAURI_INTERNALS__={invoke:async(command)=>{if(command==='bootstrap')return data.bootstrap;if(command==='plugin:dialog|open')return data.opened.path;if(command==='open_midi')return data.opened;if(command==='render_document')return data.preview;if(command==='save_settings')return;throw new Error('Unsupported screenshot IPC '+command);}};const ready=setInterval(()=>{const button=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Open your first MIDI'));if(button&&!button.disabled){clearInterval(ready);button.click();}},20);</script>`;
+const bridge = `<script>
+const data=${JSON.stringify(payload).replaceAll('<', '\\u003c')};
+const appearance=${JSON.stringify(appearance)};
+const callbacks=new Map(), listeners=new Map();let callbackId=0;
+window.__TAURI_EVENT_PLUGIN_INTERNALS__={unregisterListener:(_event,id)=>callbacks.delete(id)};
+window.__TAURI_INTERNALS__={
+  metadata:{currentWindow:{label:'main'}},
+  transformCallback:callback=>{callbacks.set(++callbackId,callback);return callbackId;},
+  invoke:async(command,args={})=>{
+    if(command==='system_appearance'||command==='plugin:window|theme')return appearance;
+    if(command==='plugin:event|listen'){listeners.set(args.event,args.handler);return args.handler;}
+    if(command==='plugin:event|unlisten')return;
+    if(command==='bootstrap')return data.bootstrap;
+    if(command==='plugin:dialog|open')return data.opened.path;
+    if(command==='open_midi')return data.opened;
+    if(command==='render_document')return data.preview;
+    if(command==='save_settings')return;
+    throw new Error('Unsupported screenshot IPC '+command);
+  }
+};
+const ready=setInterval(()=>{const button=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Open your first MIDI'));if(button&&!button.disabled){clearInterval(ready);button.click();}},20);
+</script>`;
 const html = readFileSync(join(directory, 'ui/index.html'), 'utf8').replace('<script type="module"', bridge + '<script type="module"');
 writeFileSync(join(directory, 'ui/index.html'), html);
 console.log(`Prepared the real built UI and vector score in ${directory}.`);
 console.log('Capture with:');
-console.log(`chromium --headless --no-sandbox --disable-gpu --allow-file-access-from-files --hide-scrollbars --no-first-run --force-device-scale-factor=1 --window-size=1600,1100 --virtual-time-budget=12000 --screenshot="${join(root, 'docs/images/solfeggio4kids-desktop.png')}" "${pathToFileURL(join(directory, 'ui/index.html')).href}"`);
+console.log(`chromium --headless --no-sandbox --disable-gpu --allow-file-access-from-files --hide-scrollbars --no-first-run --force-device-scale-factor=1 --window-size=1600,1100 --virtual-time-budget=12000 ${appearance === 'dark' ? '--force-dark-mode ' : ''}--screenshot="${join(root, `docs/images/solfeggio4kids-desktop-${appearance}.png`)}" "${pathToFileURL(join(directory, 'ui/index.html')).href}"`);

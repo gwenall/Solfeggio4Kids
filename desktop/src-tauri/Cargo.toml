@@ -23,3 +23,6 @@ music-core.workspace = true
 midi-import.workspace = true
 transcription.workspace = true
 engraving.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = { version = "0.18", features = ["v3_24"] }

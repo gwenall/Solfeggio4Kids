@@ -39,14 +39,16 @@ Add `[[custom_shapes]]` entries with `id`, `path` and `stem_y`, then reference t
 
 The sidebar's **Score title** field sets a title for the current MIDI file, updates the preview and is saved with that song's options. It prints at the top of the first page only. The CLI equivalent is `--title "Ba ba Black Sheep"`; an explicit CLI title enables title printing. Empty titles fall back to the input filename. Titles accept at most 160 printable characters and are escaped before engraving. The same score title is exported to MusicXML.
 
-The GUI saves track selection and hand/voice corrections in `songs/<fingerprint>.json` below the config directory. The fingerprint uses the canonical source path and MIDI contents; changing a MIDI file does not apply stale IDs to new events. These are local interpretation files, not MIDI modifications.
+The GUI saves track selection and duration/hand/voice corrections in `songs/<fingerprint>.json` below the config directory. The fingerprint uses the canonical source path and MIDI contents; changing a MIDI file does not apply stale IDs to new events. These are local interpretation files, not MIDI modifications.
 
 The CLI accepts `--corrections file.json` with this structure:
 
 ```json
-{"tracks": [1, 2], "assignments": {"12": {"hand": "left", "voice": 2}}}
+{"tracks": [1, 2], "assignments": {"12": {"hand": "left", "voice": 2}}, "durations": {"12": {"value": "half", "dots": 0}}}
 ```
 
 Omitted/empty tracks means all tracks. IDs and track indices are zero-based; voices are 1–32. A null hand or voice retains automatic inference.
+
+`durations` is optional, so existing correction files remain valid. Values are `whole`, `half`, `quarter`, `eighth` or `sixteenth`; `dots` defaults to zero and accepts 0–2. A duration overrides the complete source note after onset quantization, before voices, ties and measures are reconstructed. It does not move later notes or change pitch spelling. Gaps become rests; overlaps are retained, and incompatible overlaps in a forced manual voice produce an error. Remove an ID from `durations` to restore its automatic length independently of hand/voice corrections.
 
 `--song-overrides song.toml` merges a partial TOML table into the selected profile before full validation, for example `[layout]` with `preset = "large"`. CLI overrides such as `--mode grand` are applied last. The GUI retains global visual settings separately from per-song hand/voice corrections. Recent paths stay local; clear the settings file's `recent_files` array to remove the list.

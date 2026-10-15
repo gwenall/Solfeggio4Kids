@@ -15,6 +15,31 @@ fn convert(name: &str, settings: &Settings) -> transcription::TranscriptionResul
     let input = midi_import::load(&fixture(name)).unwrap();
     transcription::transcribe(&input, settings, &Options::default(), name).unwrap()
 }
+#[test]
+fn duration_correction_reaches_exports_and_is_rejected_for_musicxml_input() {
+    let settings = Settings::default();
+    let input = midi_import::load(&fixture("baa-baa-black-sheep")).unwrap();
+    let options: Options =
+        serde_json::from_str(r#"{"durations":{"0":{"value":"half","dots":0}}}"#).unwrap();
+    let result = transcription::transcribe(&input, &settings, &options, "duration edit").unwrap();
+    assert_eq!(identities(&result.score)[&NoteId(0)].1, 1920);
+    assert_eq!(identities(&result.score).len(), input.notes.len());
+    let xml = musicxml::export(&result.score, &settings).unwrap();
+    let imported = musicxml_import::parse(&xml).unwrap();
+    let imported_lengths: Vec<_> = identities(&imported)
+        .values()
+        .map(|value| value.1)
+        .collect();
+    assert!(imported_lengths.contains(&1920));
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("score.musicxml");
+    std::fs::write(&path, xml).unwrap();
+    assert!(
+        engraving::import_score(&path, &settings, &options)
+            .unwrap_err()
+            .contains("duration/hand/voice corrections apply to MIDI")
+    );
+}
 fn identities(score: &Score) -> BTreeMap<NoteId, (u8, u32)> {
     let mut result = BTreeMap::new();
     for part in &score.parts {

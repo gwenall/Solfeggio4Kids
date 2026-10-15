@@ -3,7 +3,7 @@
   import { invoke } from '@tauri-apps/api/core';
   import { open, save } from '@tauri-apps/plugin-dialog';
   import ShapeIcon from './ShapeIcon.svelte';
-  import { NOTES, SOLFEGE, displayNote, profileFilename, fileName, type Settings, type Shape, type Opened, type Options, type Preview, type Timing, type Hand } from './types';
+  import { NOTES, SOLFEGE, NOTE_VALUES, withNoteDuration, displayNote, profileFilename, fileName, type Settings, type Shape, type Opened, type Options, type Preview, type Timing, type Hand, type NoteValue } from './types';
 
   let settings: Settings | null = null;
   let defaults: Settings | null = null;
@@ -193,6 +193,13 @@
   function resetAssignment(id: number) {
     const assignments = { ...options.assignments }; delete assignments[String(id)]; options = { ...options, assignments };
   }
+  function setDuration(id: number, value: NoteValue | '') {
+    options = withNoteDuration(options, id, value ? { value, dots: options.durations?.[String(id)]?.dots || 0 } : null);
+  }
+  function setDots(id: number, dots: number) {
+    const duration = options.durations?.[String(id)];
+    if (duration) options = withNoteDuration(options, id, { ...duration, dots });
+  }
   function selectFromScore(event: MouseEvent | KeyboardEvent) {
     if (event instanceof KeyboardEvent && event.key !== 'Enter') return;
     const element = (event.target as Element).closest('[data-note-id]');
@@ -252,7 +259,7 @@
       <div class="score-area">
         <div class="preview-scroll" class:empty={!preview} bind:clientWidth={viewportWidth} bind:clientHeight={viewportHeight}>
           {#if preview}
-            <div class="paper" class:fit-page={fit === 'page'} class:fit-width={fit === 'width'} style:width={`${Math.max(200, paperWidth)}px`} onclick={selectFromScore} onkeydown={selectFromScore} role="button" tabindex="0" aria-label="Sheet music; select a note to edit its assignment">{@html preview.pages[page]}</div>
+            <div class="paper" class:fit-page={fit === 'page'} class:fit-width={fit === 'width'} style:width={`${Math.max(200, paperWidth)}px`} onclick={selectFromScore} onkeydown={selectFromScore} role="button" tabindex="0" aria-label="Sheet music; select a note to edit its duration, hand or voice">{@html preview.pages[page]}</div>
           {:else}
             <div class="welcome">
               <div class="welcome-score" aria-hidden="true"><div class="staff-lines"></div><span class="clef">𝄞</span>{#each [0,1,2,3,4,5,6] as i}<span class="welcome-note" style:left={`${20 + i * 10}%`} style:top={`${63 - [0,1,2,0,2,3,4][i] * 8}px`} style:color={settings?.notes.colors[NOTES[i]] || '#E94B4B'}><span class="note-stem"></span><ShapeIcon shape={shapes.find(s => s.id === (i > 3 ? 'square' : 'circle'))} size={26}/></span>{/each}</div>
@@ -265,9 +272,13 @@
           <aside class="inspector"><div class="inspector-heading"><h2>Note inspector</h2><button aria-label="Close note inspector" onclick={() => inspector = false}>×</button></div><p class="small muted">Select a note on the page or below. Corrections are saved for this MIDI file.</p>
             {#if activeNote}
               <div class="selected-note"><strong>{displayNote(activeNote.midi, settings.notation.naming, preview?.spellings?.[String(activeNote.id)])}</strong><small>Note #{activeNote.id} · track {activeNote.track + 1}</small></div>
+              <label class="field">Duration<select value={options.durations?.[String(activeNote.id)]?.value || ''} onchange={(e) => setDuration(activeNote!.id, e.currentTarget.value as NoteValue | '')}><option value="">Automatic · from MIDI</option>{#each NOTE_VALUES as duration}<option value={duration.value}>{duration.label}</option>{/each}</select></label>
+              <label class="field">Dots<select value={options.durations?.[String(activeNote.id)]?.dots || 0} disabled={!options.durations?.[String(activeNote.id)]} onchange={(e) => setDots(activeNote!.id, Number(e.currentTarget.value))}><option value={0}>No dot</option><option value={1}>One dot · ×1.5</option><option value={2}>Two dots · ×1.75</option></select></label>
+              <p class="small muted">Applies to the complete note, including tied pieces. Its start and pitch stay unchanged; following notes do not move.</p>
+              <button class="text-button" disabled={!options.durations?.[String(activeNote.id)]} onclick={() => setDuration(activeNote!.id, '')}>Restore automatic duration</button>
               <label class="field">Hand / staff<select value={options.assignments[String(activeNote.id)]?.hand || activeNote.hand || ''} disabled={preview.staves < 2} onchange={(e) => assign(activeNote!.id, e.currentTarget.value as Hand, options.assignments[String(activeNote!.id)]?.voice || null)}><option value="">Single staff</option><option value="right">Right · treble</option><option value="left">Left · bass</option></select></label>
               <label class="field">Voice<select value={options.assignments[String(activeNote.id)]?.voice || ''} onchange={(e) => assign(activeNote!.id, options.assignments[String(activeNote!.id)]?.hand || null, e.currentTarget.value ? Number(e.currentTarget.value) : null)}><option value="">Automatic (currently {activeNote.voice})</option>{#each Array.from({ length: 32 }, (_, i) => i + 1) as v}<option value={v}>Voice {v}</option>{/each}</select></label>
-              <div class="timing-table"><span></span><span>Original</span><span>Quantized</span><span>Start</span><span>{(activeNote.original_start / 960).toFixed(3)}</span><span>{(activeNote.start / 960).toFixed(3)}</span><span>Length</span><span>{((activeNote.original_end - activeNote.original_start) / 960).toFixed(3)}</span><span>{((activeNote.end - activeNote.start) / 960).toFixed(3)}</span></div><p class="small muted">Times in quarter-note beats from the start.</p><button class="text-button" onclick={() => resetAssignment(activeNote!.id)}>Restore automatic assignment</button>
+              <div class="timing-table"><span></span><span>Original</span><span>Score</span><span>Start</span><span>{(activeNote.original_start / 960).toFixed(3)}</span><span>{(activeNote.start / 960).toFixed(3)}</span><span>Length</span><span>{((activeNote.original_end - activeNote.original_start) / 960).toFixed(3)}</span><span>{((activeNote.end - activeNote.start) / 960).toFixed(3)}</span></div><p class="small muted">Times in quarter-note beats from the start.</p><button class="text-button" onclick={() => resetAssignment(activeNote!.id)}>Restore automatic hand / voice</button>
             {/if}
             <label class="field note-search">Find note<input placeholder="Name or note number" bind:value={noteFilter} oninput={() => notePage = 0}/></label>
             <div class="note-list">{#each noteRows as n}<button class:selected={selectedNote === n.id} onclick={() => selectedNote = n.id}><span>{displayNote(n.midi, settings.notation.naming, preview?.spellings?.[String(n.id)])}</span><small>#{n.id} · {n.hand === 'left' ? 'L' : n.hand === 'right' ? 'R' : '—'} · voice {n.voice}</small></button>{/each}</div><div class="page-controls"><button disabled={notePage === 0} onclick={() => notePage--}>‹</button><span>{notePage + 1} / {Math.max(1, Math.ceil(filteredNotes.length / 60))}</span><button disabled={(notePage + 1) * 60 >= filteredNotes.length} onclick={() => notePage++}>›</button></div>

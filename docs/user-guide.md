@@ -6,9 +6,15 @@ Open the desktop application and choose **Open MIDI file**. Select the musical t
 
 Use Fit page, Fit width, zoom and page arrows to explore the score. The preview is vector artwork, so zooming does not blur the notes. PDF generation and preview use the same musical source and page settings.
 
-## Correct hands and voices
+## System appearance
+
+The interface follows your system’s light or dark appearance and updates while open. Linux reads the desktop’s native colour-scheme preference as well as the GTK theme, even if WebKit reports light. The score stays on white paper with its original note colours, matching PDF and SVG exports. Appearance is independent of notation profiles. The MuseScore dialog follows its host Qt palette.
+
+## Correct note lengths, hands and voices
 
 Select **Edit notes**, then click a coloured note in the preview or choose one in the inspector. Choose its hand/staff or a voice. A source note split by ties is corrected as one identity. The inspector compares original and quantized start and length in quarter-note beats. Corrections are saved locally after a successful conversion and restored when reopening the unchanged MIDI at the same path.
+
+To replace a confusing tied rhythm with a half note, select any tied piece, choose **Duration → Half note · blanche (2 beats)** and **Dots → No dot**. Whole, quarter, eighth and sixteenth notes are also available, with up to two dots. The correction replaces the complete source note's length before notation is reconstructed; its pitch, written accidentals and quantized start stay unchanged. Later notes keep their start times: shortening can leave rests, and extending can produce an additional voice. Notes crossing a bar line still require normal ties. No source note is discarded. **Restore automatic duration** resets only the length; **Restore automatic hand / voice** resets only staff and voice assignments. The refreshed preview, PDF, SVG and MusicXML use the same correction.
 
 Hands do not have a strict middle-C boundary. For separate recordings, Settings → Musical notation lets you explicitly choose the left- and right-hand tracks. Use track assignments when a hand crosses the usual range. For merged recordings, inspect simultaneous wide chords and crossing passages carefully. If two overlapping notes with different lengths are forced into one voice, choose separate voices when prompted.
 

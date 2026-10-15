@@ -13,7 +13,23 @@ export interface Settings {
 }
 export interface ConversionWarning { code: string; message: string; notes: number[] }
 export interface Track { index: number; name: string; programs: number[]; note_count: number }
-export interface Options { title?: string | null; tracks: number[]; assignments: Record<string, { hand: Hand | null; voice: number | null }> }
+export type NoteValue = 'whole' | 'half' | 'quarter' | 'eighth' | 'sixteenth';
+export interface NoteDuration { value: NoteValue; dots: number }
+export interface Options { title?: string | null; tracks: number[]; assignments: Record<string, { hand: Hand | null; voice: number | null }>; durations?: Record<string, NoteDuration> }
+export const NOTE_VALUES: { value: NoteValue; label: string }[] = [
+  { value: 'whole', label: 'Whole note · ronde (4 beats)' },
+  { value: 'half', label: 'Half note · blanche (2 beats)' },
+  { value: 'quarter', label: 'Quarter note · noire (1 beat)' },
+  { value: 'eighth', label: 'Eighth note · croche (½ beat)' },
+  { value: 'sixteenth', label: 'Sixteenth note · double croche (¼ beat)' },
+];
+/** Keep duration and staff/voice corrections independent, including legacy files. */
+export function withNoteDuration(options: Options, id: number, duration: NoteDuration | null): Options {
+  const durations = { ...options.durations };
+  if (duration) durations[String(id)] = duration;
+  else delete durations[String(id)];
+  return { ...options, durations };
+}
 export interface Opened { path: string; tracks: Track[]; warnings: ConversionWarning[]; options: Options }
 export interface Timing { id: number; midi: number; track: number; original_start: number; original_end: number; start: number; end: number; hand: Hand | null; voice: number; origin: string }
 export interface SpelledPitch { class: NoteName; accidental: number; octave: number }

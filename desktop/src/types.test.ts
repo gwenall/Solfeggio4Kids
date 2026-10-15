@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { displayNote, profileFilename, fileName } from './types';
+import { displayNote, profileFilename, fileName, withNoteDuration, type Options } from './types';
 describe('display and filesystem names', () => {
   it('uses scientific pitch labels and fixed-do aliases', () => {
     expect(displayNote(60, 'solfege')).toBe('Do4'); expect(displayNote(61, 'letters')).toBe('C♯4');
@@ -15,5 +15,24 @@ describe('display and filesystem names', () => {
   it('normalizes user profile names into safe filenames', () => {
     expect(profileFilename('Ré & Emma')).toBe('re-emma'); expect(profileFilename('../../')).toBe('');
     expect(fileName('/home/learner/my song.mid')).toBe('my song.mid');
+  });
+});
+describe('independent note corrections', () => {
+  it('adds and resets duration without changing legacy staff and voice assignments', () => {
+    const original: Options = { tracks: [1], assignments: { '12': { hand: 'left', voice: 2 } } };
+    const corrected = withNoteDuration(original, 12, { value: 'half', dots: 0 });
+    expect(corrected.durations?.['12']).toEqual({ value: 'half', dots: 0 });
+    expect(original.durations).toBeUndefined();
+    expect(corrected.assignments).toEqual(original.assignments);
+    const restored = withNoteDuration(corrected, 12, null);
+    expect(restored.durations).toEqual({});
+    expect(restored.assignments['12']).toEqual({ hand: 'left', voice: 2 });
+    expect(corrected.durations?.['12']).toEqual({ value: 'half', dots: 0 });
+  });
+  it('changes one source note while preserving other duration corrections', () => {
+    const original: Options = { tracks: [], assignments: {}, durations: { '1': { value: 'whole', dots: 1 } } };
+    const corrected = withNoteDuration(original, 2, { value: 'half', dots: 0 });
+    expect(corrected.durations?.['1']).toEqual({ value: 'whole', dots: 1 });
+    expect(withNoteDuration(corrected, 2, null).durations).toEqual(original.durations);
   });
 });

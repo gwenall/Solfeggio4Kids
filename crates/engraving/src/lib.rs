@@ -53,8 +53,11 @@ pub fn import_score(
         return import_and_transcribe(path, settings, options).map(|(_, result)| result);
     }
     settings.validate().map_err(|error| error.to_string())?;
-    if !options.tracks.is_empty() || !options.assignments.is_empty() {
-        return Err("Track selection and hand/voice corrections apply to MIDI input; edit the MusicXML score in your notation editor".into());
+    if !options.tracks.is_empty()
+        || !options.assignments.is_empty()
+        || !options.durations.is_empty()
+    {
+        return Err("Track selection and duration/hand/voice corrections apply to MIDI input; edit the MusicXML score in your notation editor".into());
     }
     if settings.notation.key_override.is_some() {
         return Err("MusicXML retains its written key signatures; remove the MIDI key override from the selected profile".into());

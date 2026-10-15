@@ -39,7 +39,7 @@ enum Command {
         tracks: Vec<u16>,
         #[arg(long)]
         song_overrides: Option<PathBuf>,
-        /// JSON file containing the same tracks/assignments structure as the GUI.
+        /// JSON file containing the GUI's tracks, assignments and duration corrections.
         #[arg(long)]
         corrections: Option<PathBuf>,
         /// Write matching SVG pages beside a PDF in the same engraving pass.
