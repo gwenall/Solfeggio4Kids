@@ -1,5 +1,9 @@
 # Solfeggio4Kids
 
+![Solfeggio4Kids in dark mode with a coloured sheet-music preview on white paper](docs/images/solfeggio4kids-desktop-dark.png)
+
+Desktop in dark mode with a vector score preview. [Capture details](docs/validation.md).
+
 **Turn music into something a child can see, follow, and play.**
 
 Solfeggio4Kids is an offline, open-source music notation toolkit for families and teachers. Pitch colours help identify notes; nine octave shapes help find their place on the keyboard. Familiar staves, stems, beams, rests, and durations keep the music readable as children progress.
@@ -9,7 +13,7 @@ One repository, three ways to work:
 | Tool | Use it for |
 | --- | --- |
 | **CLI** | Convert MIDI and MusicXML, automate exports, and manage notation profiles. |
-| **Desktop app** | Open MIDI, preview the score, choose colours and shapes, correct hand assignments, and print. Built with Tauri 2 and Svelte. |
+| **Desktop app** | Open MIDI, preview the score, choose colours and shapes, correct note lengths and hand assignments, and print. Built with Tauri 2 and Svelte. |
 | **MuseScore plugin** | Send written notation from MuseScore Studio 4.x through the same styling and PDF/SVG engine. |
 
 The Rust libraries own the musical logic. The interfaces share the score model, profiles, shape registry, and LilyPond engraving backend.
@@ -25,7 +29,56 @@ The Rust libraries own the musical logic. The interfaces share the score model, 
 
 ## Get started
 
-Use **Rust 1.90+**, **LilyPond 2.26+**, and **Node.js 22.12+ or 24+** for the desktop frontend. The CLI does not need GTK or WebKitGTK. Install LilyPond from its [official distribution](https://lilypond.org/download.html) and put `lilypond` on `PATH`, or set `SOLFEGGIO4KIDS_LILYPOND` to its executable path.
+### Install dependencies
+
+Install **Rust 1.90+** before building either interface. The desktop frontend also needs **Node.js 22.12+ or 24+** and **npm**. Install the native packages below before building or launching the application.
+
+**LilyPond 2.26+ is required for score previews and PDF/SVG export in the CLI, GUI and MuseScore plugin.** Install it permanently through your package manager so `lilypond` is on `PATH`. Normal startup is simply `npm run tauri dev`; no `SOLFEGGIO4KIDS_LILYPOND` variable or `/tmp` installation is needed. The CLI does not need GTK or WebKitGTK.
+
+| Dependency | Purpose |
+| --- | --- |
+| Rust 1.90+ and a C/C++ build toolchain | Compile the CLI and Tauri desktop host. |
+| Node.js 22.12+ or 24+ and npm | Build and develop the Svelte interface. |
+| GTK3, WebKitGTK **4.1**, and JavaScriptCoreGTK **4.1** | Display the desktop interface; required at build time and runtime. |
+| `pkg-config` (`pkgconf` on Arch) | Locate native headers and libraries during the Rust build. |
+| LilyPond **2.26+** | Generate previews, PDF, and SVG from the CLI, GUI, and plugin. |
+
+**Arch Linux:**
+
+```sh
+sudo pacman -S --needed base-devel pkgconf nodejs npm webkit2gtk-4.1 openssl \
+  appmenu-gtk-module libappindicator-gtk3 librsvg xdotool xdg-utils \
+  ttf-dejavu lilypond
+```
+
+The `webkit2gtk-4.1` package supplies both `webkit2gtk-4.1.pc` and
+`javascriptcoregtk-4.1.pc`, plus the WebKit helper executables.
+LilyPond installed by the package manager is found automatically on `PATH`.
+
+**Debian/Ubuntu:**
+
+```sh
+sudo apt update
+sudo apt install build-essential pkg-config libwebkit2gtk-4.1-dev \
+  libssl-dev libxdo-dev libayatana-appindicator3-dev librsvg2-dev \
+  libgtk-3-dev xdg-utils fonts-dejavu-core lilypond
+```
+
+Check that LilyPond is **2.26 or newer**; some distribution versions ship an older release. The [Linux build guide](docs/linux-build.md)
+explains a permanent manual installation when needed. Package lists follow
+[Tauri's Linux prerequisites](https://v2.tauri.app/start/prerequisites/).
+
+**Verify the installation:**
+
+```sh
+pkg-config --modversion webkit2gtk-4.1 javascriptcoregtk-4.1
+lilypond --version
+```
+
+Both `pkg-config` lookups must succeed before building the desktop app.
+Install the full WebKitGTK runtime through the package manager: pointing
+`LD_LIBRARY_PATH` at copied libraries does not install its helper executables.
+Normal startup needs no temporary paths or native-library overrides.
 
 ### Command line
 
@@ -47,56 +100,7 @@ MIDI describes a performance: spelling, rhythms, voices, and hands may need inte
 
 ### Desktop
 
-Install the native dependencies **before** running `npm run tauri dev`.
-`npm ci` installs JavaScript dependencies; GTK/WebKitGTK are system packages.
-
-#### Linux dependencies
-
-| Dependency | Purpose |
-| --- | --- |
-| Rust 1.90+ and a C/C++ build toolchain | Compile the CLI and Tauri desktop host. |
-| Node.js 22.12+ or 24+ and npm | Build and develop the Svelte interface. |
-| GTK3, WebKitGTK **4.1**, and JavaScriptCoreGTK **4.1** | Display the desktop interface; required at build time and runtime. |
-| `pkg-config` (`pkgconf` on Arch) | Locate native headers and libraries during the Rust build. |
-| LilyPond **2.26+** | Generate previews, PDF, and SVG from the CLI, GUI, and plugin. |
-
-**Arch Linux:**
-
-```sh
-sudo pacman -S --needed base-devel pkgconf webkit2gtk-4.1 openssl \
-  appmenu-gtk-module libappindicator-gtk3 librsvg xdotool xdg-utils \
-  ttf-dejavu lilypond
-```
-
-The `webkit2gtk-4.1` package supplies both `webkit2gtk-4.1.pc` and
-`javascriptcoregtk-4.1.pc`, plus the WebKit helper executables.
-LilyPond installed by the package manager is found automatically on `PATH`.
-
-**Debian/Ubuntu:**
-
-```sh
-sudo apt update
-sudo apt install build-essential pkg-config libwebkit2gtk-4.1-dev \
-  libssl-dev libxdo-dev libayatana-appindicator3-dev librsvg2-dev \
-  libgtk-3-dev xdg-utils fonts-dejavu-core
-```
-
-Install LilyPond separately and check that it is **2.26 or newer**; some
-distribution versions ship an older release. The [Linux build guide](docs/linux-build.md)
-explains a permanent manual installation when needed. Package lists follow
-[Tauri's Linux prerequisites](https://v2.tauri.app/start/prerequisites/).
-
-**Verify the installation:**
-
-```sh
-pkg-config --modversion webkit2gtk-4.1 javascriptcoregtk-4.1
-lilypond --version
-```
-
-Both `pkg-config` lookups must succeed before building the desktop app.
-Install the full WebKitGTK runtime through the package manager: pointing
-`LD_LIBRARY_PATH` at copied libraries does not install its helper executables.
-Normal startup needs no temporary paths or native-library overrides.
+With the dependencies above installed, build and launch the GUI. `npm ci` installs the JavaScript packages; it does not install native system dependencies.
 
 #### Run the GUI
 
@@ -180,9 +184,3 @@ Contributions should keep musical data separate from presentation, report unsupp
 ## License
 
 [GPL-3.0-or-later](LICENSE). LilyPond and MuseScore are separate applications with their own licences. Third-party example scores retain their source attribution; factory settings and vector shape sources live in `resources/`.
-
-## Desktop preview
-
-The interface follows your system’s light or dark appearance. Dark mode keeps the printable score on white paper with its original note colours. The screenshot shows the built interface displaying an actual score generated by the Rust engraving pipeline. See [validation notes](docs/validation.md) for capture details.
-
-![Solfeggio4Kids in dark mode with a coloured sheet-music preview on white paper](docs/images/solfeggio4kids-desktop-dark.png)

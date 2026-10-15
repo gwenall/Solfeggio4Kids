@@ -18,7 +18,7 @@ automatically. The checks below apply to these final names.
 | MuseScore adapter harness | Four QML test cases plus setup/cleanup pass with the actual Qt 6 loader and fake MuseScore/FileIO/process types |
 | Example export | `plugins/musescore/examples/piano.musicxml` produces the actual vector `tests/artifacts/musescore-piano.pdf` and matching SVG/report; no raster images |
 | Native MuseScore host | MuseScore Studio 4.7.5 build 260831071 runs the actual QML/FileIO/QProcess/MusicXML/export path in a headless harness; completion reports success and native round trip retains the key and local flat |
-| Documentation | Local README/guide links checked; the README ends with the current GUI screenshot |
+| Documentation | Local README/guide links checked; the README opens with the current GUI screenshot |
 
 The [dark-mode GUI screenshot](images/solfeggio4kids-desktop-dark.png) is a 1600×1100
 capture of the built production Svelte frontend displaying an actual score
