@@ -209,7 +209,7 @@ fn mapping_matches_original_piano_and_accidentals_inherit_colour() {
         (36, "double_triangle_down"),
         (84, "triangle_up"),
         (96, "double_triangle_up"),
-        (21, "oval"),
+        (21, "hexagon"),
         (108, "semicircle_up"),
     ] {
         let pitch = Pitch::from_midi(midi, false);

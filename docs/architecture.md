@@ -20,7 +20,7 @@ The score model has no knowledge of MIDI libraries, TOML, Tauri, SVG or LilyPond
 
 ## Written notation from MuseScore
 
-MuseScore exports an uncompressed, partwise MusicXML file. The importer reads written note steps and alterations, so a B-flat remains a B-flat and receives B's blue, rather than being respelled as an A-sharp and receiving A's purple. Rhythms, staff/voice assignments, and supported notation bypass automatic MIDI quantization and hand assignment. Imported notation has no invented MIDI source-event references; its score-note IDs are local to the imported score.
+MuseScore exports an uncompressed, partwise MusicXML file. The importer reads written note steps and alterations, so a B-flat remains a B-flat and receives B's blue, rather than being respelled as an A-sharp and receiving A's indigo-violet. Rhythms, staff/voice assignments, and supported notation bypass automatic MIDI quantization and hand assignment. Imported notation has no invented MIDI source-event references; its score-note IDs are local to the imported score.
 
 LilyPond reflows this musical data using the selected shared profile. It does not copy MuseScore's page layout or colour approximate MuseScore notehead groups. This route uses all nine existing vector glyphs, including hollow and filled variants. Unsupported notation is rejected or reported explicitly; the [plugin guide](../plugins/musescore/README.md) defines the current supported scope. The QML adapter and command launch are the only editor-specific pieces; the importer, model, profiles, validation, and engraver are reusable without MuseScore.
 

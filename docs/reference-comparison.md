@@ -1,5 +1,38 @@
 # Handwritten Baa Baa Black Sheep comparison
 
+## 29 November 2026: drawing and keyboard are the reference
+
+Gwen's coloured-pencil drawing of Baa Baa Black Sheep and his labelled keyboard are the source of truth for colours and shapes. Colours were measured, not estimated: the median of the most saturated half of each note head's pixels in the drawing, and of each sticker on the keyboard after white-balancing on the white keys.
+
+| Note | Drawing (pencil) | Keyboard sticker | Old factory value | New factory value |
+| --- | --- | --- | --- | --- |
+| C | #E04C5A, hue 354 | #FC724C, hue 13 | #E94B4B, hue 0 | unchanged |
+| D | #FB7A40, hue 19 | #FFA83B, hue 33 | #F29135, hue 28 | unchanged |
+| E | #FAE106, hue 54 | #F3E141, hue 54 | #F2D235, hue 50 | unchanged |
+| F | #4B2921–#643F36, hue 11, lightness 0.25 | #694824, hue 32, lightness 0.28 | #80583D, lightness 0.37 (too light) | #5D3B28 dark brown |
+| G | #2A6656, hue 163, lightness 0.30 | #3F927A, hue 163 | #429963, hue 143 (too yellow-green) | #307E66 pine green |
+| A | #414399–#51519F, hue 239, lightness 0.45 | #4A336C, hue 264, lightness 0.31 | #9164AC, hue 278, lightness 0.53 (light purple) | #46388A dark indigo-violet |
+| B | #3474D0, hue 215 | #148FFF, hue 209 | #387BD0, hue 214 | unchanged |
+
+A is now clearly darker and bluer than before, and still clearly darker than B, as in the drawing.
+
+Octave shapes read on the keyboard, octave by octave:
+
+| Octave | Keyboard sticker | Before | After |
+| --- | --- | --- | --- |
+| 0 (A0, B0) | slanted elongated hexagon | horizontal oval | `hexagon` |
+| 1 | semicircle, flat side up | same | unchanged |
+| 2 | two triangles pointing down, stacked vertically | two triangles side by side | stacked |
+| 3 | triangle down | same | unchanged |
+| 4 | circle | same | unchanged |
+| 5 | square | same | unchanged |
+| 6 | triangle up | same | unchanged |
+| 7 | two triangles pointing up, stacked vertically | two triangles side by side | stacked |
+| 8 (C8) | semicircle, flat side down | same | unchanged |
+
+Already matching the drawing, and unchanged: half notes are hollow and outlined in the note colour, other notes are filled; the C5 square; stems and beams are black; ledger lines through C4; the eight-bar reading below. The drawing has upward stems throughout, no tempo and no bar numbers: the First steps profile (and the photo-style render) does this, while the general `original-piano` profile keeps automatic stems, a tempo mark and bar numbers. The drawing has no accidentals, so the accidental colour rule (an accidental takes the colour of its written letter) is not tested by it.
+
+
 Reviewed on 15 October 2026 against the supplied `21052.jpg`. This is a manual reading of the photographed notation, checked against Solfeggio4Kids's score JSON and generated SVG/PDF. The previously downloaded MIDI was not changed to disguise differences.
 
 ## Rendering and larger print
@@ -29,7 +62,7 @@ These later-bar differences are in the musical input. They are separate from the
 
 | Feature | Comparison |
 | --- | --- |
-| Note colours | Same qualitative mapping: C red, D orange, E yellow, F brown, G green, A purple, B blue. Factory hex values remain approximations; camera lighting, paper and pigments prevent an exact colour claim. |
+| Note colours | C red, D orange, E yellow, F dark brown, G pine green, A dark indigo-violet, B blue. Since 29 November 2026 the factory values are sampled from the drawing and the keyboard stickers; see below. |
 | Octave shapes | The photograph shows circles for octave 4 and a red square for C5. The photo transcription produces 35 circles and one square. This image cannot validate the seven other octave geometries. |
 | Filled/hollow heads | Four hollow half notes in the photograph: G4 in bar 2, C4 in bar 4, D4 in bars 6 and 8. All four are hollow in the photo-based render; its other 32 heads are filled. The downloaded melody has only three half notes. |
 | Staff position and rhythm | Photo-based render matches the manual eight-bar reading, including ledger-line C4, eighth-note pairs and the D4 ending. |
