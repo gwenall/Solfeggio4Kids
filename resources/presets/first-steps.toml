@@ -15,9 +15,9 @@ accidentals = "standard"
 C = "#E94B4B"
 D = "#F29135"
 E = "#F2D235"
-F = "#80583D"
-G = "#429963"
-A = "#9164AC"
+F = "#5D3B28"
+G = "#307E66"
+A = "#46388A"
 B = "#387BD0"
 
 [notes.accidentals]
@@ -26,7 +26,7 @@ B = "#387BD0"
 fallback = "circle"
 
 [octaves.shapes]
-0 = "oval"
+0 = "hexagon"
 1 = "semicircle_down"
 2 = "double_triangle_down"
 3 = "triangle_down"

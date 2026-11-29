@@ -6,6 +6,8 @@ recent_files = []
 [notation]
 naming = "solfege"
 show_note_labels = false
+show_tempo = true
+stem_direction = "auto"
 score_mode = "auto"
 single_clef = "treble"
 accidentals = "standard"
@@ -14,9 +16,9 @@ accidentals = "standard"
 C = "#E94B4B"
 D = "#F29135"
 E = "#F2D235"
-F = "#80583D"
-G = "#429963"
-A = "#9164AC"
+F = "#5D3B28"
+G = "#307E66"
+A = "#46388A"
 B = "#387BD0"
 
 [notes.accidentals]
@@ -25,7 +27,7 @@ B = "#387BD0"
 fallback = "circle"
 
 [octaves.shapes]
-0 = "oval"
+0 = "hexagon"
 1 = "semicircle_down"
 2 = "double_triangle_down"
 3 = "triangle_down"
@@ -44,7 +46,10 @@ width_mm = 210.0
 height_mm = 297.0
 staff_spacing = 12.0
 note_scale = 1.0
+hollow_outline_width = 0.12
 page_numbers = true
+show_title = true
+show_bar_numbers = true
 
 [transcription]
 quantization = "auto"

@@ -76,9 +76,10 @@ impl Shape {
 }
 pub fn builtin_shapes() -> Vec<Shape> {
     let paths = [
+        // Octave 0: the slanted hexagon of the reference keyboard stickers (A0, B0).
         (
-            "oval",
-            "M -0.85 0 C -0.85 0.55 0.85 0.55 0.85 0 C 0.85 -0.55 -0.85 -0.55 -0.85 0 Z",
+            "hexagon",
+            "M 0.39 0.68 L 0.46 0.2 L 0.06 -0.5 L -0.39 -0.68 L -0.46 -0.2 L -0.06 0.5 Z",
             0.0,
         ),
         (
@@ -88,7 +89,7 @@ pub fn builtin_shapes() -> Vec<Shape> {
         ),
         (
             "double_triangle_down",
-            "M -0.8 0.45 L -0.1 0.45 L -0.45 -0.5 Z M 0.1 0.45 L 0.8 0.45 L 0.45 -0.5 Z",
+            "M -0.6 0.55 L 0.6 0.55 L 0.32 0.2 L 0.6 0.2 L 0 -0.55 L -0.6 0.2 L -0.32 0.2 Z",
             0.8,
         ),
         ("triangle_down", "M -0.65 0.45 L 0.65 0.45 L 0 -0.55 Z", 0.8),
@@ -105,13 +106,19 @@ pub fn builtin_shapes() -> Vec<Shape> {
         ("triangle_up", "M -0.65 -0.45 L 0.65 -0.45 L 0 0.55 Z", -0.8),
         (
             "double_triangle_up",
-            "M -0.8 -0.45 L -0.1 -0.45 L -0.45 0.5 Z M 0.1 -0.45 L 0.8 -0.45 L 0.45 0.5 Z",
+            "M -0.6 -0.55 L 0.6 -0.55 L 0.32 -0.2 L 0.6 -0.2 L 0 0.55 L -0.6 -0.2 L -0.32 -0.2 Z",
             -0.8,
         ),
         (
             "semicircle_up",
             "M -0.65 -0.4 L 0.65 -0.4 C 0.65 0.8 -0.65 0.8 -0.65 -0.4 Z",
             -0.65,
+        ),
+        // Former octave-0 shape, kept so saved profiles that name it stay valid.
+        (
+            "oval",
+            "M -0.85 0 C -0.85 0.55 0.85 0.55 0.85 0 C 0.85 -0.55 -0.85 -0.55 -0.85 0 Z",
+            0.0,
         ),
     ];
     paths
@@ -165,7 +172,7 @@ impl Default for NoteColors {
                 .into_iter()
                 .zip(
                     [
-                        "#E94B4B", "#F29135", "#F2D235", "#80583D", "#429963", "#9164AC", "#387BD0",
+                        "#E94B4B", "#F29135", "#F2D235", "#5D3B28", "#307E66", "#46388A", "#387BD0",
                     ]
                     .map(String::from),
                 )
@@ -189,6 +196,7 @@ impl Default for OctaveShapes {
         Self {
             shapes: builtin_shapes()
                 .into_iter()
+                .take(9)
                 .enumerate()
                 .map(|(i, s)| (i.to_string(), s.id))
                 .collect(),
@@ -278,10 +286,28 @@ mod tests {
                 );
             }
         }
+        assert_eq!(shapes.shapes["0"].0, "hexagon");
         assert_eq!(shapes.shapes["2"].0, "double_triangle_down");
+        assert_eq!(shapes.shapes["7"].0, "double_triangle_up");
         for shape in builtin_shapes() {
             shape.validate().unwrap();
         }
+    }
+    #[test]
+    fn palette_follows_the_reference_drawing_and_keyboard() {
+        let colors = NoteColors::default();
+        let expected = [
+            "#E94B4B", "#F29135", "#F2D235", "#5D3B28", "#307E66", "#46388A", "#387BD0",
+        ];
+        for (class, hex) in PitchClass::ALL.into_iter().zip(expected) {
+            assert_eq!(colors.colors[&class], hex);
+        }
+        // A (dark indigo-violet) must stay clearly darker than B (blue).
+        let lum = |c: &str| {
+            let [r, g, b] = rgb(c).unwrap();
+            0.2126 * r + 0.7152 * g + 0.0722 * b
+        };
+        assert!(lum(expected[5]) + 0.15 < lum(expected[6]));
     }
     #[test]
     fn reject_code_injection_and_invalid_colours() {

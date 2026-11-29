@@ -134,7 +134,7 @@ MuseScore {
             Row {
                 spacing: 7
                 Repeater {
-                    model: ["#E94B4B", "#F29135", "#F2D235", "#80583D", "#429963", "#9164AC", "#387BD0"]
+                    model: ["#E94B4B", "#F29135", "#F2D235", "#5D3B28", "#307E66", "#46388A", "#387BD0"]
                     Rectangle { required property string modelData; width: 22; height: 10; radius: 5; color: modelData }
                 }
             }

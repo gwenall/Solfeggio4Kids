@@ -20,8 +20,8 @@ The Rust libraries own the musical logic. The interfaces share the score model, 
 
 ## Made for learning
 
-- **Seven configurable colours:** Do/C red, Ré/D orange, Mi/E yellow, Fa/F brown, Sol/G green, La/A purple, Si/B blue. Accidentals inherit their spelled note's colour.
-- **Nine octave shapes:** vector noteheads from octave 0 through 8, including both double-triangle geometries. Middle C is C4, MIDI 60.
+- **Seven configurable colours:** Do/C red, Ré/D orange, Mi/E yellow, Fa/F dark brown, Sol/G pine green, La/A dark indigo-violet, Si/B blue (sampled from the reference drawing and keyboard stickers). Accidentals inherit their spelled note's colour.
+- **Nine octave shapes:** vector noteheads from octave 0 through 8, as on the reference keyboard: 0 slanted hexagon, 1 semicircle (flat side up), 2 stacked double triangle down, 3 triangle down, 4 circle, 5 square, 6 triangle up, 7 stacked double triangle up, 8 semicircle (flat side down). Middle C is C4, MIDI 60.
 - **Melodies and complete piano scores:** single staff, linked treble/bass staves, chords, independent voices, and hand corrections.
 - **Print that stays sharp:** vector PDF and SVG, multipage layouts, A4/A3/Letter/custom sizes, and large educational, intermediate, and compact presets.
 - **Friendly first steps:** horizontal oval heads, bold transparent outlines for half/whole notes, explicit time signatures, and a title on the first page.

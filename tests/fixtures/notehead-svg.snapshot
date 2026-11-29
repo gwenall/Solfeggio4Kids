@@ -1,5 +1,5 @@
-0:oval:filled
-1:oval:hollow
+0:hexagon:filled
+1:hexagon:hollow
 2:semicircle_down:filled
 3:semicircle_down:hollow
 4:double_triangle_down:filled
